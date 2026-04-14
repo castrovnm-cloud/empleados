@@ -2,7 +2,6 @@ package com.vanessa.empleados.entity;
 
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
-
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -36,13 +35,20 @@ public class Employee {
     @Size(max = 30)
     private String telefono;
 
-    // Muchos empleados pueden tener el mismo manager
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "manager_id")
+    // MUCHOS empleados pueden tener el mismo manager
+    // ON DELETE SET NULL DEFINIDO AQUÍ
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
+    @JoinColumn(
+        name = "manager_id",
+        foreignKey = @ForeignKey(
+            name = "fk_employee_manager",
+            foreignKeyDefinition =
+                "FOREIGN KEY (manager_id) REFERENCES employees(id) ON DELETE SET NULL"
+        )
+    )
     private Employee manager;
 
-    // Un empleado puede tener muchos subordinados
-    @OneToMany(mappedBy = "manager", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "manager")
     private List<Employee> subordinados = new ArrayList<>();
 
     // --- Getters ---

@@ -5,6 +5,7 @@ import com.vanessa.empleados.dto.EmployeeResponse;
 import com.vanessa.empleados.entity.Employee;
 
 import java.util.stream.Collectors;
+import java.util.List;
 
 public class EmployeeMapper {
 
@@ -26,7 +27,7 @@ public class EmployeeMapper {
                 e.getManager() != null ? e.getManager().getId() : null,
                 e.getSubordinados() != null
                         ? e.getSubordinados().stream().map(Employee::getId).collect(Collectors.toList())
-                        : java.util.List.of()
+                        : List.of()
         );
     }
 }

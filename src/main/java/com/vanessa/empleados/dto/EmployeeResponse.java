@@ -2,17 +2,33 @@ package com.vanessa.empleados.dto;
 
 import java.util.List;
 
+/**
+ * DTO de salida para exponer información de un empleado
+ * sin devolver directamente la entidad.
+ */
 public class EmployeeResponse {
+
     private Long id;
     private String nombre;
     private String direccion;
     private String puesto;
     private String telefono;
+
+    // ID del manager (null si no tiene)
     private Long managerId;
+
+    // IDs de los subordinados para evitar referencias circulares
     private List<Long> subordinadoIds;
 
-    public EmployeeResponse(Long id, String nombre, String direccion, String puesto, String telefono,
-                            Long managerId, List<Long> subordinadoIds) {
+    public EmployeeResponse(
+            Long id,
+            String nombre,
+            String direccion,
+            String puesto,
+            String telefono,
+            Long managerId,
+            List<Long> subordinadoIds
+    ) {
         this.id = id;
         this.nombre = nombre;
         this.direccion = direccion;
